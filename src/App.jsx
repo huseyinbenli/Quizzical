@@ -28,11 +28,39 @@ export default function App() {
       }
     }
 
-    fetchQuestions();
+  useEffect(() => {
+    const initializeQuestions = async () => {
+      await loadQuestions();
+    };
+    initializeQuestions();
   }, []);
 
-  if (loading) return <h2>Loading</h2>;
+  function newGame() {
+    loadQuestions();
+  }
 
+  function startGame() {
+    setStarted(!started);
+  }
+
+  function checkAnswers(formData) {
+    const selectedanswers = questions.map((question, index) =>
+      formData.get(`question${index}`),
+    );
+
+    setSelectedAnswers(selectedanswers);
+  }
+
+  function handleOptionChange(event) {
+    event.preventDefault();
+    const { id, value } = event.target;
+    setOptions((prevOptions) => ({
+      ...prevOptions,
+      [id]: value,
+    }));
+  }
+
+  if (loading) return <h2>Loading...</h2>;
   if (error) return <h2>{error}</h2>;
 
   return <h1>LoL</h1>;
