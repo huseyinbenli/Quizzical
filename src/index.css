@@ -1,0 +1,62 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.main-wrapper {
+  width: 100vw;
+  height: 100vh;
+  align-content: center;
+  background-color: #f5f7fb;
+}
+
+.select-page_wrapper {
+  min-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: 4rem;
+  font-weight: 700;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  color: #293264;
+  margin-bottom: 2rem;
+}
+
+.select-page_form {
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+}
+
+#category,
+#difficulty {
+  width: 200px;
+  margin-bottom: 2rem;
+}
+
+select {
+  padding: 0.5rem;
+}
+
+.start-game-btn {
+  width: 200px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  border: none;
+  color: #fff;
+  background-color: #4d5b9e;
+  cursor: pointer;
+}
+
+.question-wrappers {
+  display: flex;
+  flex-direction: column;
+}
