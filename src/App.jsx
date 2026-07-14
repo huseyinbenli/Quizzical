@@ -4,21 +4,21 @@ export default function App() {
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  console.log(questions);
+  const [selectedAnswers, setSelectedAnswers] = useState([]);
+  const [options, setOptions] = useState({
+    category: "9",
+    difficulty: "medium",
+  });
+  const [started, setStarted] = useState(true);
 
-  useEffect(() => {
-    async function fetchQuestions() {
-      try {
-        const response = await fetch(
-          "https://opentdb.com/api.php?amount=5&category=9&difficulty=medium&type=multiple",
-        );
+  async function loadQuestions() {
+    setLoading(true);
+    setError("");
 
-        if (!response.ok) {
-          throw new Error("Failed to fetch data");
-        }
-
-        const data = await response.json();
-        setQuestions(data.results);
+    try {
+      const questions = await fetchQuestions({ options });
+      setQuestions(questions);
+      setSelectedAnswers([]);
       } catch (error) {
         setError(
           error instanceof Error ? error.message : "Something went wrong!",
