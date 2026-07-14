@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { decode } from "html-entities";
+import { fetchQuestions } from "./triviaApi";
 
 export default function App() {
   const [questions, setQuestions] = useState([]);
