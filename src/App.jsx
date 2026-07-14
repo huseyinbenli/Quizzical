@@ -21,14 +21,14 @@ export default function App() {
       const questions = await fetchQuestions({ options });
       setQuestions(questions);
       setSelectedAnswers([]);
-      } catch (error) {
-        setError(
-          error instanceof Error ? error.message : "Something went wrong!",
-        );
-      } finally {
-        setLoading(false);
-      }
+    } catch (error) {
+      setError(
+        error instanceof Error ? error.message : "Something went wrong!",
+      );
+    } finally {
+      setLoading(false);
     }
+  }
 
   useEffect(() => {
     const initializeQuestions = async () => {
